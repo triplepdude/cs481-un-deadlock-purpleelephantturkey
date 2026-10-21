@@ -1,0 +1,19 @@
+{
+  "name": "🎃 Un-dead_lock Bug Hunt (C/Pthreads)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-debian-12",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.makefile-tools"
+      ],
+      "settings": {
+        "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+        "C_Cpp.default.cStandard": "c11",
+        "files.autoSave": "afterDelay"
+      }
+    }
+  },
+  "postAttachCommand": "make test || true"
+}
+
