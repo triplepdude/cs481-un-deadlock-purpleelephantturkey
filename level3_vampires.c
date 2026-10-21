@@ -23,15 +23,15 @@ void* nosferatu_routine(void* arg) {
     // 🎃 BUG: Nosferatu acquires locks in the opposite order of Dracula!
     // TODO (OSTEP Ch. 32.3): Fix the lock acquisition order to prevent circular wait.
     printf("[Nosferatu] Grabbing the Blood Chalice...\n");
+    pthread_mutex_lock(&coffin_key);
     pthread_mutex_lock(&blood_chalice);
     dramatic_cape_swirl("Nosferatu");
     printf("[Nosferatu] Waiting for the Coffin Key...\n");
-    pthread_mutex_lock(&coffin_key);
 
     feast_and_slumber("Nosferatu", &coffin_key, &blood_chalice);
 
-    pthread_mutex_unlock(&coffin_key);
     pthread_mutex_unlock(&blood_chalice);
+    pthread_mutex_unlock(&coffin_key);
     return NULL;
 }
 
