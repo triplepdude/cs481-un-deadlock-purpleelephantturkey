@@ -16,11 +16,19 @@ void get_forks(int p) {
     // 🎃 BUG: All 5 zombies grab their LEFT fork first, causing circular wait!
     // TODO (OSTEP Ch. 31.6): Make Zombie 4 grab its RIGHT fork first, then LEFT.
     // Note: Keep zombie_groan_and_reach(p) between the two sem_wait calls!
+    if (p == 3) {
+        sem_wait(&bone_forks[right(p)]);
+        printf("[Zombie %d] Waiting for right bone-fork (%d)...\n", p, right(p));
+        sem_wait(&bone_forks[left(p)]);
+        printf("[Zombie %d] Reaching for left bone-fork (%d)...\n", p, left(p));
+        zombie_groan_and_reach(p);
+    }
+    else {
     printf("[Zombie %d] Reaching for left bone-fork (%d)...\n", p, left(p));
     sem_wait(&bone_forks[left(p)]);
     zombie_groan_and_reach(p);
     printf("[Zombie %d] Waiting for right bone-fork (%d)...\n", p, right(p));
-    sem_wait(&bone_forks[right(p)]);
+    sem_wait(&bone_forks[right(p)]);}
 }
 
 void put_forks(int p) {
