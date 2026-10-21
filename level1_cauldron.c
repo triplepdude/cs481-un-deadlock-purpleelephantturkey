@@ -8,14 +8,15 @@ pthread_mutex_t cauldron_lock = PTHREAD_MUTEX_INITIALIZER;
 
 void* witch_brew(void* arg) {
     char* witch_name = (char*)arg;
-
     // 🎃 BUG: The check and cauldron_toss_newt() are not atomic!
     // TODO (OSTEP Ch. 28, 32): Use cauldron_lock to make this critical section atomic.
+    pthread_mutex_lock(&cauldron_lock);
     if (has_eye_of_newt == 0) {
         cauldron_toss_newt(witch_name, &has_eye_of_newt, &total_batches_added);
     } else {
         printf("[%s] Sees Eye of Newt is already in the cauldron. Skipping.\n", witch_name);
     }
+    pthread_mutex_unlock(&cauldron_lock);
 
     return NULL;
 }
