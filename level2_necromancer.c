@@ -11,7 +11,11 @@ int is_stitched = 0;
 
 void* dr_frankenstein(void* arg) {
     Monster* stitched = stitch_monster(&lab_lock, &monster_ready);
-
+    pthread_mutex_lock(&lab_lock);
+    monster = stitched;
+    is_stitched =1;
+    pthread_cond_signal(&monster_ready);
+    pthread_mutex_unlock(&lab_lock);
     // TODO: Lock lab_lock, assign monster = stitched, set is_stitched = 1,
     // signal monster_ready, and unlock!
 
@@ -23,10 +27,14 @@ void* igor_pull_switch(void* arg) {
 
     // 🎃 BUG: Igor doesn't wait for is_stitched.
     // TODO: Lock lab_lock, wait, shock monster, and unlock!
+    pthread_mutex_lock(&lab_lock);
+    while (is_stitched != 1) {
+    pthread_cond_wait(&monster_ready,&lab_lock);}
     printf("[Igor] Pulling the lightning switch NOW!\n");
     monster->voltage_applied = 10000; // 💥 SEGFAULT if monster is NULL!
     printf("[Igor] IT'S ALIIIIVE! (%d Volts applied)\n", monster->voltage_applied);
-
+    pthread_cond_signal(&monster_ready);
+    pthread_mutex_unlock(&lab_lock);
     return NULL;
 }
 
